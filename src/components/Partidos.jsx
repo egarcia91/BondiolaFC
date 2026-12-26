@@ -6,6 +6,8 @@ import EditarPartidoEquiposModal from './EditarPartidoEquiposModal'
 import PartidoEnVivo from './PartidoEnVivo'
 import PartidoVideosSection from './PartidoVideosSection'
 import PartidoVideosModal from './PartidoVideosModal'
+import PlacaPartidoModal from './PlacaPartidoModal'
+import { useOrg } from '../contexts/OrgContext'
 import './Partidos.css'
 
 function getParticipantesIds(partido) {
@@ -116,6 +118,8 @@ function Partidos({ organizacionId, isAdmin, isAuthenticated, jugadorActual }) {
   const [mvpSeleccionadoId, setMvpSeleccionadoId] = useState('')
   const [mvpEnviandoPartidoId, setMvpEnviandoPartidoId] = useState(null)
   const [partidoVideosEditando, setPartidoVideosEditando] = useState(null)
+  const [partidoPlaca, setPartidoPlaca] = useState(null)
+  const { currentOrg } = useOrg()
 
   const partidosNormalized = useMemo(
     () => normalizePartidos(partidos, jugadores),
@@ -363,6 +367,15 @@ function Partidos({ organizacionId, isAdmin, isAuthenticated, jugadorActual }) {
         />
       )}
 
+      {partidoPlaca && (
+        <PlacaPartidoModal
+          partido={partidoPlaca}
+          org={currentOrg}
+          jugadoresById={jugadoresById}
+          onClose={() => setPartidoPlaca(null)}
+        />
+      )}
+
       {partidoEnVivo ? (
         <PartidoEnVivo
           partido={partidoEnVivo}
@@ -522,6 +535,17 @@ function Partidos({ organizacionId, isAdmin, isAuthenticated, jugadorActual }) {
                     </div>
                   </div>
                   <PartidoVideosSection partido={partido} />
+                  {concluido && (
+                    <div className="partido-card-actions">
+                      <button
+                        type="button"
+                        className="partido-btn-editar"
+                        onClick={() => setPartidoPlaca(partido)}
+                      >
+                        Descargar placa
+                      </button>
+                    </div>
+                  )}
                   {isAdmin && (
                     <div className="partido-card-actions">
                       <button
@@ -736,6 +760,17 @@ function Partidos({ organizacionId, isAdmin, isAuthenticated, jugadorActual }) {
                         </ul>
                       </div>
                       <PartidoVideosSection partido={partido} />
+                      {concluido && (
+                        <div className="partido-detail-actions">
+                          <button
+                            type="button"
+                            className="partido-btn-editar partido-btn-editar-mobile"
+                            onClick={() => setPartidoPlaca(partido)}
+                          >
+                            Descargar placa
+                          </button>
+                        </div>
+                      )}
                       {isAdmin && (
                         <div className="partido-detail-actions">
                           <button
