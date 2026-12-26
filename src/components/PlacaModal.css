@@ -44,6 +44,24 @@
   color: var(--text-secondary);
 }
 
+.placa-modal-anio {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.placa-modal-anio select {
+  padding: 0.35rem 0.6rem;
+  font: inherit;
+  color: var(--text-primary);
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
 .placa-modal-preview {
   flex: 1;
   min-height: 0;
@@ -91,10 +109,6 @@
   cursor: pointer;
   background: var(--primary-color);
   color: #fff;
-}
-
-.placa-modal-btn--principal {
-  background: var(--primary-color);
 }
 
 .placa-modal-btn + .placa-modal-btn {

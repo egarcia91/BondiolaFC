@@ -151,7 +151,7 @@ function fechaPartido(p) {
 }
 
 /** Un partido cuenta si se marcó como concluido o si su fecha ya pasó (y no está marcado como no concluido). */
-function partidoYaJugado(p, ahora) {
+export function partidoYaJugado(p, ahora) {
   if (p?.concluido === true) return true
   if (p?.concluido === false) return false
   const f = fechaPartido(p)

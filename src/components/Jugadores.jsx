@@ -6,6 +6,8 @@ import AdminEliminarJugadorModal from './AdminEliminarJugadorModal'
 import JugadorEloChart from './JugadorEloChart'
 import JugadorEloComparacionChart from './JugadorEloComparacionChart'
 import MedallaIcono from './MedallaIcono'
+import PlacaResumenAnualModal from './PlacaResumenAnualModal'
+import { useOrg } from '../contexts/OrgContext'
 import {
   medallasAutomaticas,
   calcularPuestosGoleador,
@@ -14,6 +16,7 @@ import {
   mejorMedalla,
 } from '../constants/medallas'
 import { serieEloParaGrafico } from '../utils/eloSerie'
+import { calcularResumenesAnuales } from '../utils/resumenAnual'
 import './Jugadores.css'
 
 const POSICIONES = ['Delantero', 'Defensor', 'Mediocampista', 'Arquero']
@@ -277,6 +280,16 @@ function JugadorMedallas({ jugador, contexto }) {
   )
 }
 
+/** Abre la placa con el resumen del último año jugado; no aparece si el jugador no tiene partidos. */
+function BotonResumenAnual({ resumenes, onClick }) {
+  if (!resumenes?.length) return null
+  return (
+    <button type="button" className="jugador-btn-resumen" onClick={onClick}>
+      Resumen {resumenes[0].anio}
+    </button>
+  )
+}
+
 function IconoEloGrafico() {
   return (
     <svg
@@ -366,6 +379,8 @@ function Jugadores({ organizacionId, isAdmin }) {
   const [showNuevoJugadorModal, setShowNuevoJugadorModal] = useState(false)
   const [jugadorEditandoAdmin, setJugadorEditandoAdmin] = useState(null)
   const [jugadorEliminandoAdmin, setJugadorEliminandoAdmin] = useState(null)
+  const [resumenJugador, setResumenJugador] = useState(null)
+  const { currentOrg } = useOrg()
 
   const toggleEloGrafico = (jugadorId) => {
     setEloGraficoJugadorId((actual) => (actual === jugadorId ? null : jugadorId))
@@ -491,6 +506,8 @@ function Jugadores({ organizacionId, isAdmin }) {
   }, [modoVista, compararListaKey])
 
   /** Los rankings (goleadores, balón de oro, racha) se calculan sobre toda la organización, no sobre la lista filtrada. */
+  const resumenesAnuales = useMemo(() => calcularResumenesAnuales(partidosNormalized), [partidosNormalized])
+
   const contextoMedallas = useMemo(
     () => ({
       puestosGoleador: calcularPuestosGoleador(jugadores),
@@ -1117,6 +1134,7 @@ function Jugadores({ organizacionId, isAdmin }) {
                   )}
                 </div>
                 <JugadorMedallas jugador={jugador} contexto={contextoMedallas} />
+                <BotonResumenAnual resumenes={resumenesAnuales.get(jugador.id)} onClick={() => setResumenJugador(jugador)} />
                 {(typeof jugador.años === 'number' && jugador.años > 0) || jugador.descripcion ? (
                   <div className="jugador-descripcion">
                     {typeof jugador.años === 'number' && jugador.años > 0 && (
@@ -1283,6 +1301,7 @@ function Jugadores({ organizacionId, isAdmin }) {
                       <p><strong>MVP:</strong> {jugador.mvp ?? 0}</p>
                     </div>
                     <JugadorMedallas jugador={jugador} contexto={contextoMedallas} />
+                    <BotonResumenAnual resumenes={resumenesAnuales.get(jugador.id)} onClick={() => setResumenJugador(jugador)} />
                     {(typeof jugador.años === 'number' && jugador.años > 0) || jugador.descripcion ? (
                       <div className="jugador-descripcion">
                         {typeof jugador.años === 'number' && jugador.años > 0 && (
@@ -1297,6 +1316,15 @@ function Jugadores({ organizacionId, isAdmin }) {
             ))}
           </div>
         </>
+      )}
+
+      {resumenJugador && (
+        <PlacaResumenAnualModal
+          jugador={resumenJugador}
+          resumenes={resumenesAnuales.get(resumenJugador.id)}
+          org={currentOrg}
+          onClose={() => setResumenJugador(null)}
+        />
       )}
 
       {jugadores.length > 0 &&

@@ -799,6 +799,23 @@
   font-variant-numeric: tabular-nums;
 }
 
+.jugador-btn-resumen {
+  align-self: flex-start;
+  margin-bottom: 1.25rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-color);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.jugador-btn-resumen:hover {
+  background: var(--border-color);
+}
+
 .jugador-medallas {
   display: flex;
   flex-direction: column;

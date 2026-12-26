@@ -8,14 +8,14 @@
 export const PLACA_ANCHO = 1080
 export const PLACA_ALTO = 1920
 
-const FUENTE_TITULO = '"Archivo Black", "Arial Black", sans-serif'
-const FUENTE_LISTA = '"Roboto Condensed", "Arial Narrow", sans-serif'
+export const FUENTE_TITULO = '"Archivo Black", "Arial Black", sans-serif'
+export const FUENTE_LISTA = '"Roboto Condensed", "Arial Narrow", sans-serif'
 
 const PANEL = { x: 96, y: 34, ancho: 938, alto: 1816 }
 const TARJETA = { y: 564, ancho: 403, alto: 564, radio: 18 }
 const TARJETA_X = [132, 589]
 const LISTA_TEXTO_X = [220, 678]
-const COLOR_TEXTO = '#263238'
+export const COLOR_TEXTO = '#263238'
 const COLOR_GRIS = '#e4e4e4'
 
 /** Carga las fuentes de la plantilla; si fallan (sin conexión) se usan las de respaldo. */
@@ -31,7 +31,7 @@ async function cargarFuentes() {
   }
 }
 
-function trazarRectRedondeado(ctx, x, y, ancho, alto, radio) {
+export function trazarRectRedondeado(ctx, x, y, ancho, alto, radio) {
   ctx.beginPath()
   ctx.moveTo(x + radio, y)
   ctx.arcTo(x + ancho, y, x + ancho, y + alto, radio)
@@ -50,7 +50,7 @@ function poligono(ctx, puntos, color) {
 }
 
 /** Achica la fuente hasta que el texto entre en `anchoMax` (o llegue al mínimo y lo corta con «…»). */
-function textoAjustado(ctx, texto, { fuente, tamano, minimo, anchoMax }) {
+export function textoAjustado(ctx, texto, { fuente, tamano, minimo, anchoMax }) {
   let t = tamano
   ctx.font = `${t}px ${fuente}`
   while (t > minimo && ctx.measureText(texto).width > anchoMax) {
@@ -115,6 +115,19 @@ function dibujarMarco(ctx, colorPrincipal, colorAcento, textoDeporte) {
   const anchoTramo = ctx.measureText(tramo).width
   for (let x = 0; x < PLACA_ALTO + 80; x += anchoTramo) ctx.fillText(tramo, x, 0)
   ctx.restore()
+}
+
+/** Canvas nuevo con las fuentes cargadas y el marco común a todas las placas ya dibujado. */
+export async function crearPlaca(colorPrincipal, colorAcento, deporte) {
+  await cargarFuentes()
+  const canvas = document.createElement('canvas')
+  canvas.width = PLACA_ANCHO
+  canvas.height = PLACA_ALTO
+  const ctx = canvas.getContext('2d')
+  dibujarMarco(ctx, colorPrincipal, colorAcento, deporte.toUpperCase())
+  ctx.textAlign = 'left'
+  ctx.textBaseline = 'alphabetic'
+  return { canvas, ctx }
 }
 
 function dibujarTarjeta(ctx, x, { goles, nombre, color, destacada }) {
@@ -195,17 +208,9 @@ function dibujarLista(ctx, xTexto, jugadores, { tamano, altoRenglon, yInicio }) 
  * @returns {Promise<HTMLCanvasElement>}
  */
 export async function dibujarPlacaPartido(datos) {
-  await cargarFuentes()
-  const canvas = document.createElement('canvas')
-  canvas.width = PLACA_ANCHO
-  canvas.height = PLACA_ALTO
-  const ctx = canvas.getContext('2d')
-
-  dibujarMarco(ctx, datos.visitante.color, datos.local.color, datos.deporte.toUpperCase())
+  const { canvas, ctx } = await crearPlaca(datos.visitante.color, datos.local.color, datos.deporte)
 
   ctx.fillStyle = COLOR_TEXTO
-  ctx.textAlign = 'left'
-  ctx.textBaseline = 'alphabetic'
   const opcionesTitulo = { fuente: FUENTE_TITULO, tamano: 58, minimo: 34, anchoMax: 860 }
   ctx.fillText(textoAjustado(ctx, datos.fecha, opcionesTitulo), 134, 348)
   if (datos.lugar) ctx.fillText(textoAjustado(ctx, datos.lugar, opcionesTitulo), 134, 450)
