@@ -6,6 +6,7 @@ import {
   normalizePartido,
   computeEloUpdatesForPartido,
 } from '../utils/partidoEloPure.js'
+import { contarJugadoresActivos } from '../utils/resumenAnual'
 
 export {
   ANOTADOR_GENERAL_ID,
@@ -714,10 +715,10 @@ export async function getResumenPublicoOrganizaciones() {
   const statsPorId = Object.fromEntries(
     organizaciones.map((o) => [o.id, { jugadoresActivos: 0, partidosJugados: 0, golesTotales: 0 }])
   )
-  for (const j of jugadores) {
-    const oid = j.organizacionId
-    if (oid == null || oid === '' || statsPorId[oid] == null) continue
-    if ((j.partidos ?? 0) >= 1) statsPorId[oid].jugadoresActivos += 1
+  for (const { id } of organizaciones) {
+    const jugadoresOrg = jugadores.filter((j) => j.organizacionId === id)
+    const partidosOrg = partidos.filter((p) => p.organizacionId === id)
+    statsPorId[id].jugadoresActivos = contarJugadoresActivos(jugadoresOrg, normalizePartidos(partidosOrg, jugadoresOrg))
   }
   for (const p of partidos) {
     const oid = p.organizacionId

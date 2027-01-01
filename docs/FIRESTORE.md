@@ -55,6 +55,8 @@ Cada documento tiene estos campos (y opcionalmente **organizacionId** y **userId
 | mvp            | number | 0 — cantidad de veces elegido MVP del partido (puede ser fracción si hay empate en votos). |
 | medallas       | array  | [] — medallas por hitos, ej. `[{ id: "goles-50", nombre: "50 goles", icono: "⚽", descripcion: "Llegó a 50 goles" }]`. Se muestran en la tarjeta del jugador. |
 
+Los contadores `partidos`, `victorias`, `partidosEmpatados`, `partidosPerdidos` y `goles` se siguen guardando, pero la app **muestra** los valores calculados desde los partidos (`src/utils/resumenAnual.js`), porque los guardados se desajustan al editar los equipos de un partido concluido.
+
 La **edad** no se guarda en la base: se calcula al leer a partir de `fechaNacimiento` y se muestra en la interfaz solo como número.
 
 ### `partidos`

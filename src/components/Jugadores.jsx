@@ -16,7 +16,7 @@ import {
   mejorMedalla,
 } from '../constants/medallas'
 import { serieEloParaGrafico } from '../utils/eloSerie'
-import { calcularResumenesAnuales } from '../utils/resumenAnual'
+import { calcularResumenesAnuales, conEstadisticasDePartidos } from '../utils/resumenAnual'
 import './Jugadores.css'
 
 const POSICIONES = ['Delantero', 'Defensor', 'Mediocampista', 'Arquero']
@@ -359,7 +359,7 @@ function IconoBasuraEliminar() {
 }
 
 function Jugadores({ organizacionId, isAdmin }) {
-  const [jugadores, setJugadores] = useState([])
+  const [jugadoresGuardados, setJugadoresGuardados] = useState([])
   const [partidos, setPartidos] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -394,7 +394,7 @@ function Jugadores({ organizacionId, isAdmin }) {
     Promise.all([getJugadores(organizacionId), getPartidos(organizacionId)])
       .then(([jugadoresData, partidosData]) => {
         if (!cancelled) {
-          setJugadores(jugadoresData)
+          setJugadoresGuardados(jugadoresData)
           setPartidos(partidosData)
           if (!partidosData.length) {
             setOrdenPor('ninguno')
@@ -411,8 +411,14 @@ function Jugadores({ organizacionId, isAdmin }) {
   }, [organizacionId])
 
   const partidosNormalized = useMemo(
-    () => normalizePartidos(partidos, jugadores),
-    [partidos, jugadores]
+    () => normalizePartidos(partidos, jugadoresGuardados),
+    [partidos, jugadoresGuardados]
+  )
+
+  /** Jugadores con las estadísticas calculadas desde los partidos (ver `conEstadisticasDePartidos`). */
+  const jugadores = useMemo(
+    () => conEstadisticasDePartidos(jugadoresGuardados, partidosNormalized),
+    [jugadoresGuardados, partidosNormalized]
   )
 
   /** Últimos 10 partidos (o menos si hay menos en la org): presencias por jugadorId para el listado móvil. */
@@ -625,7 +631,7 @@ function Jugadores({ organizacionId, isAdmin }) {
           <NuevoJugadorModal
             organizacionId={organizacionId}
             onClose={() => setShowNuevoJugadorModal(false)}
-            onSaved={() => { setShowNuevoJugadorModal(false); getJugadores(organizacionId).then(setJugadores).catch(() => {}) }}
+            onSaved={() => { setShowNuevoJugadorModal(false); getJugadores(organizacionId).then(setJugadoresGuardados).catch(() => {}) }}
           />
         )}
       </div>
@@ -633,7 +639,7 @@ function Jugadores({ organizacionId, isAdmin }) {
   }
 
   const refreshJugadores = () => {
-    if (organizacionId) getJugadores(organizacionId).then(setJugadores).catch(() => {})
+    if (organizacionId) getJugadores(organizacionId).then(setJugadoresGuardados).catch(() => {})
   }
 
   const abrirEditarJugadorAdmin = (jugador) => {

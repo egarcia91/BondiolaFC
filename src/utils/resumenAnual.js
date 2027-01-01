@@ -35,3 +35,31 @@ export function calcularResumenesAnuales(partidos, ahora = new Date()) {
   }
   return new Map([...porJugador].map(([id, anios]) => [id, [...anios.values()].sort((a, b) => b.anio - a.anio)]))
 }
+
+/**
+ * Jugadores con partidos, victorias, empates, derrotas y goles calculados desde los partidos.
+ * Reemplaza a los contadores guardados en Firestore, que se desajustan si se editan los equipos
+ * de un partido ya concluido. Solo para mostrar: no guardar estos valores en el jugador.
+ * @param {Array} jugadores
+ * @param {Array} partidos - Partidos normalizados.
+ */
+export function conEstadisticasDePartidos(jugadores, partidos) {
+  const resumenes = calcularResumenesAnuales(partidos)
+  return (jugadores ?? []).map((j) => {
+    const total = { partidos: 0, victorias: 0, partidosEmpatados: 0, partidosPerdidos: 0, goles: 0 }
+    for (const r of resumenes.get(j.id) ?? []) {
+      total.partidos += r.partidos
+      total.victorias += r.victorias
+      total.partidosEmpatados += r.empates
+      total.partidosPerdidos += r.partidos - r.victorias - r.empates
+      total.goles += r.goles
+    }
+    return { ...j, ...total }
+  })
+}
+
+/** Cantidad de jugadores que jugaron al menos un partido. */
+export function contarJugadoresActivos(jugadores, partidos) {
+  const resumenes = calcularResumenesAnuales(partidos)
+  return (jugadores ?? []).filter((j) => resumenes.has(j.id)).length
+}

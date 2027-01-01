@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { useAuth } from './contexts/AuthContext'
 import { useOrg } from './contexts/OrgContext'
-import { asegurarJugadorAdminCreador, eliminarOrganizacionSiCreador, getJugadorByEmail, getJugadores, getOrganizacion, getPartidos } from './services/firestore'
+import { asegurarJugadorAdminCreador, eliminarOrganizacionSiCreador, getJugadorByEmail, getJugadores, getOrganizacion, getPartidos, normalizePartidos } from './services/firestore'
 import Login from './components/Login'
 import PantallaInicio from './components/PantallaInicio'
 import WizardPrimeraOrganizacion from './components/WizardPrimeraOrganizacion'
@@ -16,6 +16,7 @@ import InvitarModal from './components/InvitarModal'
 import IconoPaletaPadel from './components/IconoPaletaPadel'
 import { OrgProvider } from './contexts/OrgContext'
 import { deporteEsFutbol, deporteEsBasquet, deporteEsTenis, deporteEsPadel } from './utils/deporte'
+import { contarJugadoresActivos } from './utils/resumenAnual'
 import './App.css'
 
 const THEME_KEY = 'bondiola-fc-theme'
@@ -245,7 +246,7 @@ function AppConOrg({
     Promise.all([getJugadores(currentOrgId), getPartidos(currentOrgId)])
       .then(([jugadores, partidos]) => {
         if (cancelled) return
-        const jugadoresActivos = jugadores.filter((j) => (j.partidos ?? 0) >= 1).length
+        const jugadoresActivos = contarJugadoresActivos(jugadores, normalizePartidos(partidos, jugadores))
         const partidosJugados = partidos.filter((p) => p.concluido === true).length
         setOrgStats({ jugadoresActivos, partidosJugados })
       })

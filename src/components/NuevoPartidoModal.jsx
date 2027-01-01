@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { addPartido, getJugadores, resolveNombreToEntrada } from '../services/firestore'
 import SelectorJugador from './SelectorJugador'
+import { errorJugadoresRepetidos } from '../utils/jugadoresRepetidos'
 import './NuevoPartidoModal.css'
 
 const DIAS_SEMANA = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado']
@@ -174,15 +175,17 @@ function NuevoPartidoModal({ organizacionId, onClose, onPartidoCreado }) {
 
   const handleDarDeAlta = async () => {
     if (!datos) return
-    setSaveError('')
+    const jugadoresRojo = editRojo.map((e) =>
+      e.tipo === 'jugador' ? { id: e.id } : { nombre: e.nombre }
+    )
+    const jugadoresAzul = editAzul.map((e) =>
+      e.tipo === 'jugador' ? { id: e.id } : { nombre: e.nombre }
+    )
+    const errorRepetidos = errorJugadoresRepetidos(jugadoresRojo, jugadoresAzul, jugadoresList)
+    setSaveError(errorRepetidos)
+    if (errorRepetidos) return
     setSaving(true)
     try {
-      const jugadoresRojo = editRojo.map((e) =>
-        e.tipo === 'jugador' ? { id: e.id } : { nombre: e.nombre }
-      )
-      const jugadoresAzul = editAzul.map((e) =>
-        e.tipo === 'jugador' ? { id: e.id } : { nombre: e.nombre }
-      )
       await addPartido({
         ...(organizacionId ? { organizacionId } : {}),
         fecha: editFecha || datos.fecha,

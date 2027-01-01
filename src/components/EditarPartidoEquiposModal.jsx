@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { updatePartido, getPartidos, normalizePartido } from '../services/firestore'
 import SelectorJugador from './SelectorJugador'
+import { errorJugadoresRepetidos } from '../utils/jugadoresRepetidos'
 import './EditarPartidoEquiposModal.css'
 
 function formatFechaPartido(fecha, hora) {
@@ -88,11 +89,13 @@ function EditarPartidoEquiposModal({ partido, jugadores = [], onClose, onSaved }
   const handleSubmit = async (e) => {
     e.preventDefault()
     if (!partido?.id || !partidoParaForm) return
-    setError('')
+    const jugadoresRojo = editToJugadores(editRojo)
+    const jugadoresAzul = editToJugadores(editAzul)
+    const errorRepetidos = errorJugadoresRepetidos(jugadoresRojo, jugadoresAzul, jugadores)
+    setError(errorRepetidos)
+    if (errorRepetidos) return
     setSaving(true)
     try {
-      const jugadoresRojo = editToJugadores(editRojo)
-      const jugadoresAzul = editToJugadores(editAzul)
       await updatePartido(partido.id, {
         equipoLocal: {
           ...partidoParaForm.equipoLocal,
