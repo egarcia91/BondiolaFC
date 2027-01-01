@@ -7,6 +7,7 @@ import JugadorEloChart from './JugadorEloChart'
 import JugadorEloComparacionChart from './JugadorEloComparacionChart'
 import MedallaIcono from './MedallaIcono'
 import PlacaResumenAnualModal from './PlacaResumenAnualModal'
+import PlacaResumenOrganizacionModal from './PlacaResumenOrganizacionModal'
 import { useOrg } from '../contexts/OrgContext'
 import {
   medallasAutomaticas,
@@ -16,6 +17,7 @@ import {
   mejorMedalla,
 } from '../constants/medallas'
 import { serieEloParaGrafico } from '../utils/eloSerie'
+import { aniosConPartidos } from '../utils/resumenOrganizacion'
 import { calcularResumenesAnuales, conEstadisticasDePartidos } from '../utils/resumenAnual'
 import './Jugadores.css'
 
@@ -380,6 +382,7 @@ function Jugadores({ organizacionId, isAdmin }) {
   const [jugadorEditandoAdmin, setJugadorEditandoAdmin] = useState(null)
   const [jugadorEliminandoAdmin, setJugadorEliminandoAdmin] = useState(null)
   const [resumenJugador, setResumenJugador] = useState(null)
+  const [showResumenOrganizacion, setShowResumenOrganizacion] = useState(false)
   const { currentOrg } = useOrg()
 
   const toggleEloGrafico = (jugadorId) => {
@@ -513,6 +516,8 @@ function Jugadores({ organizacionId, isAdmin }) {
 
   /** Los rankings (goleadores, balón de oro, racha) se calculan sobre toda la organización, no sobre la lista filtrada. */
   const resumenesAnuales = useMemo(() => calcularResumenesAnuales(partidosNormalized), [partidosNormalized])
+
+  const aniosOrganizacion = useMemo(() => aniosConPartidos(partidosNormalized), [partidosNormalized])
 
   const contextoMedallas = useMemo(
     () => ({
@@ -732,16 +737,33 @@ function Jugadores({ organizacionId, isAdmin }) {
     <div className="jugadores-container">
       <div className="jugadores-header">
         <h2 className="section-title">Jugadores</h2>
-        {isAdmin && (
-          <button
-            type="button"
-            className="jugadores-btn-nuevo"
-            onClick={() => setShowNuevoJugadorModal(true)}
-          >
-            Nuevo jugador
-          </button>
-        )}
+        <div className="jugadores-header-acciones">
+          {aniosOrganizacion.length > 0 && (
+            <button type="button" className="jugadores-btn-anio" onClick={() => setShowResumenOrganizacion(true)}>
+              El año {aniosOrganizacion[0]}
+            </button>
+          )}
+          {isAdmin && (
+            <button
+              type="button"
+              className="jugadores-btn-nuevo"
+              onClick={() => setShowNuevoJugadorModal(true)}
+            >
+              Nuevo jugador
+            </button>
+          )}
+        </div>
       </div>
+
+      {showResumenOrganizacion && (
+        <PlacaResumenOrganizacionModal
+          org={currentOrg}
+          partidos={partidosNormalized}
+          jugadores={jugadores}
+          anios={aniosOrganizacion}
+          onClose={() => setShowResumenOrganizacion(false)}
+        />
+      )}
 
       {showNuevoJugadorModal && (
         <NuevoJugadorModal

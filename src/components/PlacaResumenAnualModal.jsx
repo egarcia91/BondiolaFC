@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react'
 import { dibujarPlacaResumenAnual } from '../utils/placaResumenAnual'
 import { deporteEsFutbol } from '../utils/deporte'
 import PlacaModal from './PlacaModal'
+import SelectorAnio from './SelectorAnio'
 
 /**
  * Placa con el resumen del año de un jugador en la organización.
@@ -41,18 +42,7 @@ function PlacaResumenAnualModal({ jugador, resumenes, org, onClose }) {
       generar={generar}
       onClose={onClose}
     >
-      {resumenes.length > 1 && (
-        <label className="placa-modal-anio">
-          Año
-          <select value={resumen.anio} onChange={(e) => setAnio(Number(e.target.value))}>
-            {resumenes.map((r) => (
-              <option key={r.anio} value={r.anio}>
-                {r.anio}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
+      <SelectorAnio anios={resumenes.map((r) => r.anio)} anio={resumen.anio} onChange={setAnio} />
     </PlacaModal>
   )
 }

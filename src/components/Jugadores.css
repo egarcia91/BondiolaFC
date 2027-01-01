@@ -11,6 +11,27 @@
   margin-bottom: 1rem;
 }
 
+.jugadores-header-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.jugadores-btn-anio {
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--card-bg);
+  color: var(--text-primary);
+}
+
+.jugadores-btn-anio:hover {
+  background: var(--border-color);
+}
+
 .jugadores-btn-nuevo {
   padding: 0.5rem 1rem;
   font-size: 0.95rem;
