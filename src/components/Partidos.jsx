@@ -281,7 +281,15 @@ function Partidos({ organizacionId, isAdmin, isAuthenticated, jugadorActual }) {
   const resultadoTexto = (partido) => {
     const golesLocal = partido.equipoLocal?.goles ?? 0
     const golesVisitante = partido.equipoVisitante?.goles ?? 0
-    return `Rojo ${golesLocal} - ${golesVisitante} Azul`
+    const ganoLocal = partido.ganador === (partido.equipoLocal?.nombre || 'Rojo')
+    const ganoVisitante = partido.ganador === (partido.equipoVisitante?.nombre || 'Azul')
+    return (
+      <>
+        <span className={ganoLocal ? 'partido-list-ganador equipo-color--rojo' : undefined}>Rojo {golesLocal}</span>
+        {' - '}
+        <span className={ganoVisitante ? 'partido-list-ganador equipo-color--azul' : undefined}>{golesVisitante} Azul</span>
+      </>
+    )
   }
 
   const isPartidoFuturo = (fecha, hora) => {
@@ -444,7 +452,7 @@ function Partidos({ organizacionId, isAdmin, isAuthenticated, jugadorActual }) {
                               <span className="badge-ganador">🏆</span>
                             )}
                           </div>
-                          <div className="equipo-goles">{partido.equipoLocal?.goles ?? 0}</div>
+                          <div className="equipo-goles equipo-color--rojo">{partido.equipoLocal?.goles ?? 0}</div>
                           <div className="equipo-elo-promedio">Elo prom. {getEloPromedio(partido.equipoLocal?.jugadores)}</div>
                         </div>
 
@@ -457,7 +465,7 @@ function Partidos({ organizacionId, isAdmin, isAuthenticated, jugadorActual }) {
                               <span className="badge-ganador">🏆</span>
                             )}
                           </div>
-                          <div className="equipo-goles">{partido.equipoVisitante?.goles ?? 0}</div>
+                          <div className="equipo-goles equipo-color--azul">{partido.equipoVisitante?.goles ?? 0}</div>
                           <div className="equipo-elo-promedio">Elo prom. {getEloPromedio(partido.equipoVisitante?.jugadores)}</div>
                         </div>
                       </div>
@@ -683,13 +691,13 @@ function Partidos({ organizacionId, isAdmin, isAuthenticated, jugadorActual }) {
                           <div className="partido-detail-resultado">
                             <div className="partido-detail-equipo">
                               <span className="partido-detail-equipo-nombre">Rojo</span>
-                              <span className="partido-detail-goles">{partido.equipoLocal?.goles ?? 0}</span>
+                              <span className="partido-detail-goles equipo-color--rojo">{partido.equipoLocal?.goles ?? 0}</span>
                               <span className="partido-detail-elo-prom">Elo prom. {getEloPromedio(partido.equipoLocal?.jugadores)}</span>
                             </div>
                             <div className="partido-detail-vs">VS</div>
                             <div className="partido-detail-equipo">
                               <span className="partido-detail-equipo-nombre">Azul</span>
-                              <span className="partido-detail-goles">{partido.equipoVisitante?.goles ?? 0}</span>
+                              <span className="partido-detail-goles equipo-color--azul">{partido.equipoVisitante?.goles ?? 0}</span>
                               <span className="partido-detail-elo-prom">Elo prom. {getEloPromedio(partido.equipoVisitante?.jugadores)}</span>
                             </div>
                           </div>

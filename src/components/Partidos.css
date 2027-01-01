@@ -11,6 +11,10 @@
   margin-bottom: 1rem;
 }
 
+.partidos-header .section-title {
+  margin-bottom: 0;
+}
+
 .partidos-btn-nuevo {
   padding: 0.5rem 1rem;
   font-size: 0.95rem;
@@ -18,7 +22,7 @@
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  background: var(--primary-color);
+  background: var(--primary-solid);
   color: white;
 }
 
@@ -41,35 +45,28 @@
 .partidos-list {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.25rem;
 }
 
 .partido-card {
   background-color: var(--card-bg);
   border-radius: 12px;
-  padding: 2rem;
+  padding: 1.5rem;
   box-shadow: var(--shadow);
-  transition: all 0.3s ease;
   border: 1px solid var(--border-color);
 }
 
-.partido-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
-}
-
 .partido-card.futuro {
-  border-left: 4px solid var(--secondary-color);
-  background: linear-gradient(to right, rgba(59, 130, 246, 0.05), var(--card-bg));
+  border-color: var(--secondary-color);
 }
 
 .partido-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1.5rem;
-  padding-bottom: 1rem;
-  border-bottom: 2px solid var(--border-color);
+  margin-bottom: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border-color);
   flex-wrap: wrap;
   gap: 1rem;
 }
@@ -77,14 +74,19 @@
 .partido-fecha {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0;
 }
 
 .fecha-texto {
   font-size: 1.1rem;
   font-weight: 600;
   color: var(--text-primary);
-  text-transform: capitalize;
+}
+
+/* Solo la inicial del día en mayúscula: «Lunes, 28 de diciembre». */
+.fecha-texto::first-letter,
+.partido-list-fecha::first-letter {
+  text-transform: uppercase;
 }
 
 .hora-texto {
@@ -117,8 +119,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 2rem;
-  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.5rem;
   background-color: var(--bg-color);
   border-radius: 8px;
   gap: 1rem;
@@ -154,7 +156,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.25rem;
 }
 
 .equipo-nombre {
@@ -167,9 +169,10 @@
 }
 
 .equipo-goles {
-  font-size: 3rem;
+  font-size: 2.75rem;
   font-weight: 800;
-  color: var(--primary-color);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
 }
 
 .equipo-elo-promedio {
@@ -192,8 +195,8 @@
 .resultado-empate {
   text-align: center;
   padding: 0.75rem;
-  background-color: var(--warning-color);
-  color: white;
+  background-color: color-mix(in srgb, var(--warning-color) 18%, transparent);
+  color: var(--text-primary);
   border-radius: 8px;
   font-weight: 600;
   margin-bottom: 1.5rem;
@@ -203,7 +206,7 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 2rem;
-  padding-top: 1.5rem;
+  padding-top: 1.25rem;
   border-top: 1px solid var(--border-color);
 }
 
@@ -444,14 +447,14 @@
 }
 
 .partido-btn-en-vivo {
-  background: var(--primary-color);
+  background: var(--primary-solid);
   color: white;
   border-color: var(--primary-color);
 }
 
 .partido-btn-en-vivo:hover {
   opacity: 0.9;
-  background: var(--primary-color);
+  background: var(--primary-solid);
   color: white;
   border-color: var(--primary-color);
 }
@@ -522,7 +525,7 @@
   font-weight: 600;
   border: none;
   border-radius: 6px;
-  background: var(--primary-color);
+  background: var(--primary-solid);
   color: white;
   cursor: pointer;
 }
@@ -575,12 +578,26 @@
 .partido-list-fecha {
   font-weight: 600;
   color: var(--text-primary);
-  text-transform: capitalize;
 }
 
 .partido-list-resultado {
   color: var(--text-secondary);
   font-weight: 500;
+  flex: 1;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.equipo-color--rojo {
+  color: var(--equipo-rojo);
+}
+
+.equipo-color--azul {
+  color: var(--equipo-azul);
+}
+
+.partido-list-ganador {
+  font-weight: 700;
 }
 
 .partido-list-chevron {
@@ -633,7 +650,6 @@
 .partido-detail-meta .fecha-texto {
   font-weight: 600;
   color: var(--text-primary);
-  text-transform: capitalize;
 }
 
 .partido-detail-resultado {
@@ -669,9 +685,10 @@
 }
 
 .partido-detail-goles {
-  font-size: 1.5rem;
+  font-size: 1.9rem;
   font-weight: 800;
-  color: var(--primary-color);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
 }
 
 .partido-detail-elo-prom {

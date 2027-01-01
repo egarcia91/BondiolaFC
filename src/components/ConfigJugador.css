@@ -169,7 +169,7 @@
   border: none;
   border-radius: 6px;
   cursor: pointer;
-  background: var(--primary-color);
+  background: var(--primary-solid);
   color: white;
 }
 

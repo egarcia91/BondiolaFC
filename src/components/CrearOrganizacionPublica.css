@@ -4,7 +4,7 @@
   align-items: flex-start;
   justify-content: center;
   padding: 2rem 1.25rem 3rem;
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  background: linear-gradient(135deg, var(--header-desde) 0%, var(--header-hasta) 100%);
 }
 
 .crear-org-pub-inner {

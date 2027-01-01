@@ -9,6 +9,14 @@
 [data-theme="light"] {
   --primary-color: #1e40af;
   --secondary-color: #3b82f6;
+  /* Rellenos con texto blanco encima (contraste AA). */
+  --primary-solid: #1e40af;
+  --header-desde: #1e40af;
+  --header-hasta: #2563eb;
+  --equipo-rojo: #c62828;
+  --equipo-azul: #1565c0;
+  --goles-color: #b45309;
+  --mvp-color: #7e22ce;
   --success-color: #10b981;
   --danger-color: #ef4444;
   --warning-color: #f59e0b;
@@ -25,12 +33,22 @@
 [data-theme="light"][data-equipo="rojo"] {
   --primary-color: #b91c1c;
   --secondary-color: #dc2626;
+  --primary-solid: #b91c1c;
+  --header-desde: #991b1b;
+  --header-hasta: #dc2626;
 }
 
 /* Modo oscuro - equipo azul */
 [data-theme="dark"] {
   --primary-color: #3b82f6;
   --secondary-color: #60a5fa;
+  --primary-solid: #2563eb;
+  --header-desde: #1e40af;
+  --header-hasta: #2563eb;
+  --equipo-rojo: #f87171;
+  --equipo-azul: #60a5fa;
+  --goles-color: #fbbf24;
+  --mvp-color: #c084fc;
   --success-color: #34d399;
   --danger-color: #f87171;
   --warning-color: #fbbf24;
@@ -47,6 +65,9 @@
 [data-theme="dark"][data-equipo="rojo"] {
   --primary-color: #dc2626;
   --secondary-color: #ef4444;
+  --primary-solid: #dc2626;
+  --header-desde: #991b1b;
+  --header-hasta: #dc2626;
 }
 
 /* Cinta de las medallas: color del equipo favorito de quien mira (azul por defecto). */
@@ -71,6 +92,11 @@ body {
   background-color: var(--bg-color);
   color: var(--text-primary);
   line-height: 1.6;
+}
+
+:where(button, a, select, input, textarea):focus-visible {
+  outline: 2px solid var(--secondary-color);
+  outline-offset: 2px;
 }
 
 code {

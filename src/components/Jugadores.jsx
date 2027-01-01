@@ -1099,23 +1099,23 @@ function Jugadores({ organizacionId, isAdmin }) {
                     </div>
                   )}
                   <div className={statDesktopClass('partidos')}>
-                    <span className="stat-label">Partidos:</span>
+                    <span className="stat-label">Partidos</span>
                     <span className="stat-value">{jugador.partidos}</span>
                   </div>
                   <div
-                    className={statDesktopClass(
+                    className={`stat-item--record ${statDesktopClass(
                       ['victorias_partido', 'empates_partido', 'derrotas_partido'].includes(ordenPor)
                         ? ordenPor
                         : 'victorias'
-                    )}
+                    )}`}
                   >
-                    <span className="stat-label">Victorias / Derrotas / Empates</span>
+                    <span className="stat-label" title="Victorias / Derrotas / Empates">Vic / Der / Emp</span>
                     <span className="stat-value stat-value--record-vde" title="Victorias / Derrotas / Empates">
                       {formatoRecordVDE(jugador)}
                     </span>
                   </div>
                   <div className={statDesktopClass('goles')}>
-                    <span className="stat-label">Goles:</span>
+                    <span className="stat-label">Goles</span>
                     <span className="stat-value stat-goals">{jugador.goles}</span>
                   </div>
                   <div className={statDesktopClass('elo')}>
@@ -1127,7 +1127,7 @@ function Jugadores({ organizacionId, isAdmin }) {
                       aria-controls={`jugador-elo-chart-${jugador.id}`}
                     >
                       <span className="stat-label jugador-elo-label-with-icon">
-                        <span>Elo:</span>
+                        <span>Elo</span>
                         <IconoEloGrafico />
                       </span>
                       <span className="stat-value">{jugador.elo ?? 900}</span>
@@ -1149,7 +1149,7 @@ function Jugadores({ organizacionId, isAdmin }) {
                     </div>
                   )}
                   <div className={statDesktopClass('mvp')}>
-                    <span className="stat-label">MVP:</span>
+                    <span className="stat-label">MVP</span>
                     <span className="stat-value stat-mvp">{jugador.mvp ?? 0}</span>
                   </div>
                   {ORDEN_PROMEDIO_KEYS.has(ordenPor) && (

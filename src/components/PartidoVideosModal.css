@@ -126,6 +126,6 @@
 }
 
 .partido-videos-modal-btn-primary {
-  background: var(--primary-color);
+  background: var(--primary-solid);
   color: white;
 }

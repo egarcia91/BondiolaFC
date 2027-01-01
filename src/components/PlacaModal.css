@@ -107,7 +107,7 @@
   border-radius: 10px;
   border: none;
   cursor: pointer;
-  background: var(--primary-color);
+  background: var(--primary-solid);
   color: #fff;
 }
 
